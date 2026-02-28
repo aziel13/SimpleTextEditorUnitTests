@@ -24,4 +24,10 @@
       <ProjectReference Include="..\..\SimpleTextEditorApp\SimpleTextEditor\SimpleTextEditor.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <None Update="SampleData.txt">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
+
 </Project>
