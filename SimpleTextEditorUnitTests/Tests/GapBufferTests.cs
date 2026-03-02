@@ -73,7 +73,7 @@ public class GapBufferTests
     GapBuffer gapBuffer = new GapBuffer(capacity);
 
     int gapStartBeforeInsert = gapBuffer.GapStart;
-    
+     
     gapBuffer.Insert(input);
 
     string actual = "";
@@ -212,6 +212,60 @@ public class GapBufferTests
     Assert.That(actual1, Is.EqualTo(expected));
  
   }
+  [Test]
+  public void TestGapBufferRemoveFromRight()
+  {
+    int capacity = 2;
+    string input = "word";
+    string expected = "wor";
+    
+    GapBuffer gapBuffer = new GapBuffer(capacity);
+    
+    gapBuffer.Insert(input);
+    gapBuffer.MoveGap(2);
+    
+    gapBuffer.RightHandRemove();
+    gapBuffer.MoveGap(3);
+
+    string actual1 = string.Empty;
+    
+    for (int i =0; i< gapBuffer.GapStart ; i++)
+    {
+      actual1 += gapBuffer.Buffer[i];
+    }
+    
+    Assert.That(actual1, Is.EqualTo(expected));
+ 
+  }
+  
+  [Test]
+  public void TestGapBufferRemoveMultipleFromRight()
+  {
+    int capacity = 2;
+    string input = "word";
+    string expected = "wo\0";
+    
+    GapBuffer gapBuffer = new GapBuffer(capacity);
+    
+    gapBuffer.Insert(input);
+    gapBuffer.MoveGap(2);
+    gapBuffer.RightHandRemove(2);
+
+    string actual1 = string.Empty;
+    
+    for (int i =0; i< gapBuffer.GapStart ; i++)
+    {
+      actual1 += gapBuffer.Buffer[i];
+    }
+    for (int i =gapBuffer.GapEnd; i< gapBuffer.Capacity ; i++)
+    {
+      actual1 += gapBuffer.Buffer[i];
+    }
+    
+    Assert.That(actual1, Is.EqualTo(expected));
+ 
+  }
+
   
   [Test]
   public void TestEmptyBufferGapBufferGrowBuffer()
