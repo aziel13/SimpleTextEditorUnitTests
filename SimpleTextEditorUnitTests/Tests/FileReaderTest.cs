@@ -1,13 +1,11 @@
 ﻿namespace SimpleTextEditorUnitTests;
 
 [TestFixture]
-public class FileUtilityTest
+public class FileReaderTest
 {
     [Test]
-    public void TestGapBufferInit()
+    public void TestReadFile()
     {
-         
-    
+        
     }
-
 }
