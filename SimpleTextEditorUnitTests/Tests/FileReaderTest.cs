@@ -10,8 +10,9 @@ public class FileReaderTest
     [Test]
     public void TestFileExists()
     {
-        
-        string fileName = "SampleData.txt";
+        string fileName = "PieceTableSampleText.txt";
+
+//        string fileName = "SampleData.txt";
 
         bool expected = true;
         
