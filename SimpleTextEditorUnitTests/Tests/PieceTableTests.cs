@@ -385,21 +385,151 @@ public class PieceTableTests
         Assert.That(actual, Is.EqualTo(expectedText));
 
     }
-    /*
+     
     [Test]
-    public void TestPieceTableDelete()
+    public void TestPieceTableDeleteTextFromNewDoc()
     {
+        string filePath = "PieceTableSampleText.txt";
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+        
+        string expectedText = pieceTable.getText();
+        
+        int lengthBeforeDelete = pieceTable.getText().Length;
+        
+        // delete a charecter that does not exist to test that the file does not change
+        
+        pieceTable.deleteText(expectedText.Length,expectedText.Length+1);
+        
+        int lengthAfterDelete = pieceTable.getText().Length;
+        
+        Assert.That(lengthBeforeDelete, Is.EqualTo(lengthAfterDelete));
+        
+        Assert.That(expectedText, Is.EqualTo(pieceTable.getText()));
+
+    }
+    
+    
+    [Test]
+    public void TestPieceTableDeleteSingleCharecterFromExistingDoc()
+    {
+        string filePath = "PieceTableSampleText.txt";
+        //Dear Sargent Pepper,
+        string expectedText = "Dear Sargent Pepper";
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+
+        pieceTable.deleteText(pieceTable.getText().Length-1,pieceTable.getText().Length);
+
+        string actual = pieceTable.getText();
+        
+        Assert.That(actual, Is.EqualTo(expectedText));
+
+    }
+    
+    [Test]
+    public void TestPieceTableDeleteMultipleFromEndOfExistingDoc()
+    {
+        string filePath = "PieceTableSampleText.txt";
+        //Dear Sargent Pepper,
+        string expectedText = "Dear";
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+
+        pieceTable.deleteText(4,pieceTable.getText().Length);
+
+        string actual = pieceTable.getText();
+
+        Assert.That(actual, Is.EqualTo(expectedText));
+
+    }
+    [Test]
+    public void TestPieceTableDeleteSingleCharFromStartOfExistingDoc()
+    {
+        string filePath = "PieceTableSampleText.txt";
+        //Dear Sargent Pepper,
+        string expectedText = "ear Sargent Pepper,";
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+
+        pieceTable.deleteText(0,1);
+
+        string actual = pieceTable.getText();
+
+        Assert.That(actual, Is.EqualTo(expectedText));
+
+    }
+    [Test]
+    public void TestPieceTableDeleteMultipleFromStartOfExistingDoc()
+    {
+        string filePath = "PieceTableSampleText.txt";
+        //Dear Sargent Pepper,
+        string expectedText = "Sargent Pepper,";
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+
+        pieceTable.deleteText(0,5);
+
+        string actual = pieceTable.getText();
+
+        Assert.That(actual, Is.EqualTo(expectedText));
+
+    }
+    
+    [Test]
+    public void TestPieceTableDeleteSingleFromBetweenExistingDoc()
+    {
+        string filePath = "PieceTableSampleText.txt";
+        //Dear Sargent Pepper,
+        string expectedText = "Dear argent Pepper,";
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+
+        pieceTable.deleteText(5,6);
+
+        string actual = pieceTable.getText();
+
+        Assert.That(actual, Is.EqualTo(expectedText));
+
+    }
+    [Test]
+    public void TestPieceTableDeleteEntirePieceExistingDoc()
+    {
+        string filePath = "PieceTableSampleText.txt";
+        //Dear Sargent Pepper,
+        string expectedText = "";
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+
+        pieceTable.deleteText(0,pieceTable.getText().Length );
+
+        string actual = pieceTable.getText();
+
+        Assert.That(actual, Is.EqualTo(expectedText));
+        
+        
         
     }
-
     
-    /*
     [Test]
-    public void TestPieceTableOriginalBufferImmutablity()
+    public void TestPieceTableDeleteBetweenPiecesExistingDoc()
     {
+        string filePath = "PieceTableSampleText.txt";
+        //Dear Sargent Pepper,   
+//        string expectedText = "Dear Sargent Jefferson Pepper.";
+        string expectedText = "Dear Sargent Jefferper.";
         
-    }*/
+        string addText = " Jefferson";
+        int index = 14;
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+        
+        pieceTable.insertText(index,addText);
+        
+        pieceTable.deleteText(19,pieceTable.getText().Length-4 );
 
+        string actual = pieceTable.getText();
 
-    //test behaviors not class.
+        Assert.That(actual, Is.EqualTo(expectedText));
+        
+    }
 }
