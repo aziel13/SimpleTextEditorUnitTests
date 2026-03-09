@@ -267,14 +267,27 @@ public class PieceTableTests
         Assert.That(actual, Is.EqualTo(expectedText));
 
     }
+    
+    
+    
     [Test]
     public void TestPieceTableInsertBetweenAddTextThrice()
     {
         string addText = "XX";
         string addText2 = "VVVV";
-        //string addText3 = "Z";
+        string addText3 = "Z";
 
         string filePath = "HelloWorld.txt";
+        
+        /*
+         *
+         * Hello World!
+         * HellXXo World!
+         * HellXVVVVXo World!
+         * HellXVVVVXo World!
+         * 
+         */
+        
         
         FileReader reader = new FileReader();
 
@@ -290,7 +303,7 @@ public class PieceTableTests
         
         pieceTable.insertText(index+1,addText2);
         
-        //pieceTable.insertText(index+2,addText3);
+        pieceTable.insertText(index+2,addText3);
 
         string actual = pieceTable.getText();
         
@@ -299,6 +312,79 @@ public class PieceTableTests
     }
 
     
+    
+    [Test]
+    public void TestPieceTableInsertBetweenAddTextFourTimes()
+    {
+        string addText = "XX";
+        string addText2 = "VVVV";
+        string addText3 = "Z";
+
+        string filePath = "HelloWorld.txt";
+        
+        /*
+         *
+         * Hello World!
+         * HellXXo World!
+         * HellXVVVVXo World!
+         * HellXVZVVVXo World!
+         * HellXVZVXXVVXo World!
+         */
+        
+        
+        FileReader reader = new FileReader();
+
+        string originText = reader.ReadDataFromFile(filePath);
+
+        int index = 4;
+        
+        string expectedText = $"HellXVZVXXVVXo World!";
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+
+        pieceTable.insertText(index,addText);
+        
+        pieceTable.insertText(index+1,addText2);
+        
+        pieceTable.insertText(index+2,addText3);
+        pieceTable.insertText(index+4,addText);
+
+        string actual = pieceTable.getText();
+        
+        Assert.That(actual, Is.EqualTo(expectedText));
+
+    }
+    [Test]
+    public void TestPieceTableInsertBetweenAddTextFiveHundredTimes()
+    {
+        string addText = "XX";
+
+        string filePath = "HelloWorld.txt";
+        
+        FileReader reader = new FileReader();
+
+        string originText = reader.ReadDataFromFile(filePath);
+
+        int index = 4;
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+
+        string addingText = string.Empty;
+        
+        for (int i = 0; i < 500; i++)
+        {
+            addingText += addText;
+            pieceTable.insertText(index+i,addText);
+        }
+        
+        string expectedText = $"Hell{addingText}o World!";
+        Console.WriteLine(expectedText);
+        
+        string actual = pieceTable.getText();
+        
+        Assert.That(actual, Is.EqualTo(expectedText));
+
+    }
     /*
     [Test]
     public void TestPieceTableDelete()
