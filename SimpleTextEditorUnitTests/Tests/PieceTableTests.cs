@@ -514,22 +514,27 @@ public class PieceTableTests
     public void TestPieceTableDeleteBetweenPiecesExistingDoc()
     {
         string filePath = "PieceTableSampleText.txt";
-        //Dear Sargent Pepper,   
-//        string expectedText = "Dear Sargent Jefferson Pepper.";
-        string expectedText = "Dear Sargent Jefferper.";
+        //Dear Sargent  Pepper,   
+        string preText = "Dear Sargent Jefferson Pepper,";
+        string expectedText = preText[..19] + preText[26..];
+        string expectedText2 = preText[..19] + preText[22..];
         
         string addText = " Jefferson";
-        int index = 14;
+        int index = 12;
         
         IPieceTable pieceTable = new PieceTableDataStructure(filePath);
         
         pieceTable.insertText(index,addText);
         
-        pieceTable.deleteText(19,pieceTable.getText().Length-4 );
+        string textSofar =  pieceTable.getText();
+        
+        pieceTable.deleteText(19,26 );
 
         string actual = pieceTable.getText();
 
         Assert.That(actual, Is.EqualTo(expectedText));
         
     }
+    
+    
 }
