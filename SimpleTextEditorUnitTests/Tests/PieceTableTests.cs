@@ -284,7 +284,7 @@ public class PieceTableTests
          * Hello World!
          * HellXXo World!
          * HellXVVVVXo World!
-         * HellXVVVVXo World!
+         * HellXVZVVVXo World!
          * 
          */
         
@@ -511,7 +511,7 @@ public class PieceTableTests
     }
     
     [Test]
-    public void TestPieceTableDeleteBetweenPiecesExistingDoc()
+    public void TestPieceTableDeleteBetweenAddtoOrginBufferPiecesExistingDoc()
     {
         string filePath = "PieceTableSampleText.txt";
         //Dear Sargent  Pepper,   
@@ -537,4 +537,142 @@ public class PieceTableTests
     }
     
     
+    [Test]
+    public void TestPieceTableDeleteBetweenOriginToAddBufferPiecesExistingDoc()
+    {
+        string filePath = "PieceTableSampleText.txt";
+        //Dear Sargent  Pepper,   
+       
+        // string expectedText = ;
+        
+        string addText = " Jefferson";
+        
+        int index = 15;
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+        
+        pieceTable.insertText(index,addText);
+
+        string expectedText = pieceTable.getText();
+        Console.WriteLine(expectedText);
+       /* 
+        string textWithCharNums = string.Empty;
+        for (int i = 0; i < expectedText.ToCharArray().Length; i++)
+        {
+            
+            textWithCharNums += $"{i}-{expectedText[i]} ";
+            
+        }*/
+        //Console.WriteLine(textWithCharNums);
+        expectedText = expectedText[..24] + expectedText[28..];
+        Console.WriteLine(expectedText);
+        
+        string textSofar =  pieceTable.getText();
+        
+        pieceTable.deleteText(24,28);
+        Console.WriteLine(pieceTable.getText());
+        string actual = pieceTable.getText();
+
+        Assert.That(actual, Is.EqualTo(expectedText));
+        
+    }
+    
+    
+    [Test]
+    public void TestPieceTableDeleteBetweenManyPiecesExistingDoc()
+    {
+        string filePath = "SampleOriginal.txt";
+        //Dear Sargent  Pepper,   
+       
+        string expectedText = "a0b1c2d3e4f5g6h7i89                                                     ";
+        /*
+         *
+         * 0123456789
+         * a0123456789
+         * a0b123456789
+         * a0b1c23456789
+         */
+        // string addText = "abcdefghij";
+        string addText = "abcdefghi";
+        int increment = 2;
+        int index = 0;
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+        
+        Console.WriteLine(addText.Length);
+        
+        foreach (var chr in addText.ToCharArray())
+        {
+            pieceTable.insertText(index,chr.ToString());
+            
+            index += increment;
+
+        }
+
+        int breakhere;
+
+        //string expectedText = pieceTable.getText();
+        Console.WriteLine(expectedText);
+        /*
+         string textWithCharNums = string.Empty;
+         for (int i = 0; i < expectedText.ToCharArray().Length; i++)
+         {
+
+             textWithCharNums += $"{i}-{expectedText[i]} ";
+
+         }*/
+        //Console.WriteLine(textWithCharNums);
+        
+        Console.WriteLine(expectedText);
+        
+        //string textSofar =  pieceTable.getText();
+        
+        //pieceTable.deleteText(24,28);
+        //Console.WriteLine(pieceTable.getText());
+        string actual = pieceTable.getText();
+
+        Assert.That(actual, Is.EqualTo(expectedText));
+        
+    }
+
+    
+    [Test]
+    public void TestPieceTableDeleteFromOriginToConfirmOriginToAddIsCorrect()
+    {
+        string filePath = "PieceTableSampleTextPostInsert.txt";
+        //Dear Sargent  Pepper,   
+       
+        // string expectedText = ;
+        
+        string addText = " Jefferson";
+        
+        int index = 15;
+        
+        IPieceTable pieceTable = new PieceTableDataStructure(filePath);
+        
+        pieceTable.insertText(index,addText);
+
+        string expectedText = pieceTable.getText();
+        Console.WriteLine(expectedText);
+        /*
+         string textWithCharNums = string.Empty;
+         for (int i = 0; i < expectedText.ToCharArray().Length; i++)
+         {
+
+             textWithCharNums += $"{i}-{expectedText[i]} ";
+
+         }*/
+        //Console.WriteLine(textWithCharNums);
+        expectedText = expectedText[..24] + expectedText[28..];
+        Console.WriteLine(expectedText);
+        
+        string textSofar =  pieceTable.getText();
+        
+        pieceTable.deleteText(24,28);
+        Console.WriteLine(pieceTable.getText());
+        string actual = pieceTable.getText();
+
+        Assert.That(actual, Is.EqualTo(expectedText));
+        
+    }
 }
